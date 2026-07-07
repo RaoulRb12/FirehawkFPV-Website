@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — Firehawk FPV | FAQ & Help Centre</title>
+  <meta name="description" content="Find answers to common questions about Firehawk FPV. Get help with installation, controls, FPV transmitter setup, technical issues, and gameplay.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Support — Firehawk FPV | FAQ & Help Centre">
+  <meta property="og:description" content="Find answers to common questions about Firehawk FPV. Get help with installation, controls, FPV transmitter setup, technical issues, and gameplay.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/Firehawk_Logo_Hero.png">
+  <meta property="og:site_name" content="Firehawk FPV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support — Firehawk FPV | FAQ & Help Centre">
+  <meta name="twitter:description" content="Find answers to common questions about Firehawk FPV. Get help with installation, controls, FPV transmitter setup, technical issues, and gameplay.">
+  <meta name="twitter:image" content="assets/images/Firehawk_Logo_Hero.png">
+  <meta name="theme-color" content="#FF5500">
+  <link rel="icon" type="image/png" href="assets/images/Firehawk_Favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ========================================
+       SUPPORT — Hero / Search
+       ======================================== */
+    .support-hero {
+      padding: 180px 0 60px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255, 85, 0, 0.06) 0%, var(--bg) 100%);
+    }
+
+    .support-hero .section-title {
+      margin-bottom: 10px;
+    }
+
+    .support-hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* ========================================
+       SUPPORT — FAQ Layout
+       ======================================== */
+    .faq {
+      padding: 60px 0 80px;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .faq-layout aside {
+      position: sticky;
+      top: 100px;
+    }
+
+    .faq-sidebar-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .faq-sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-sidebar-nav a {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .faq-sidebar-nav a:hover,
+    .faq-sidebar-nav a.active {
+      color: var(--orange);
+    }
+
+    /* FAQ Sections */
+    .faq-section {
+      margin-bottom: 60px;
+    }
+
+    .faq-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-section-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .faq-section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .faq-section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), transparent);
+      margin-top: 24px;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .accordion-item:hover {
+      border-color: var(--border-orange);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: var(--bg-accent);
+      border: none;
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .accordion-trigger:hover {
+      background: rgba(16, 16, 20, 0.8);
+    }
+
+    .accordion-chevron {
+      font-size: 14px;
+      color: var(--orange);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .accordion-body-inner {
+      padding: 0 20px 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      background: var(--bg-accent);
+    }
+
+    /* ========================================
+       SUPPORT — Contact
+       ======================================== */
+    .contact {
+      padding: 80px 0 100px;
+    }
+
+    .contact-header {
+      margin-bottom: 36px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px 28px;
+      transition: border-color 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-orange);
+    }
+
+    .contact-card-icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 16px;
+      filter: brightness(0) invert(1);
+    }
+
+    .contact-card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .contact-card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .contact-card-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange);
+      transition: color 0.3s ease;
+    }
+
+    .contact-card-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .contact-card-link:hover {
+      color: var(--orange-hover);
+    }
+
+    /* FAQ guide link — orange with underline animation */
+    .faq-guide-link {
+      color: var(--orange);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+    }
+
+    .faq-guide-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--orange);
+      transition: width 0.3s ease;
+    }
+
+    .faq-guide-link:hover::after {
+      width: 100%;
+    }
+
+    /* ========================================
+       SUPPORT — Responsive
+       ======================================== */
+    @media (max-width: 1024px) {
+      /* Stack layout to single column */
+      .faq-layout {
+        display: block;
+      }
+
+      /* Categories become sticky top bar */
+      .faq-layout aside {
+        position: sticky;
+        top: 70px;
+        z-index: 100;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+        margin-bottom: 32px;
+      }
+
+      .faq-sidebar-title { display: none; }
+
+      .faq-sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+        position: static;
+      }
+      .faq-sidebar-nav::-webkit-scrollbar { display: none; }
+
+      .faq-sidebar-nav li {
+        flex-shrink: 0;
+        list-style: none;
+      }
+
+      .faq-sidebar-nav a {
+        display: block;
+        padding: 8px 14px;
+        border-radius: 5px;
+        white-space: nowrap;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .faq-sidebar-nav a.active {
+        background: rgba(255, 85, 0, 0.15);
+        color: var(--orange);
+      }
+
+      /* Smaller section titles */
+      .faq-section-title {
+        font-size: 20px;
+      }
+
+      /* Contact grid single column */
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .support-hero {
+        padding: 120px 0 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .faq-section-title {
+        font-size: 18px;
+      }
+
+      .accordion-trigger {
+        font-size: 13px;
+        padding: 14px 16px;
+      }
+
+      .accordion-body-inner {
+        padding: 0 16px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk FPV">
+      </a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">Trailer</a></li>
+        <li><a href="index.html#pillars">Features</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li class="nav-dropdown">
+          <a href="support.html" class="active">Support <svg class="nav-dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-menu-inner">
+              <a href="support.html">FAQ</a>
+              <a href="controller-support.html">Controller Support</a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-mobile-steam" style="display:none;">
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="nav-steam-btn nav-steam-btn-mobile">
+            <img src="assets/icons/Steam_Circled.png" alt="Steam">
+            View on Steam Store
+          </a>
+        </li>
+      </ul>
+      <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="nav-steam-btn nav-steam-btn-desktop">
+        <img src="assets/icons/Steam_Circled.png" alt="Steam">
+        View on Steam Store
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== SUPPORT HERO ===== -->
+  <section class="support-hero">
+    <div class="container">
+      <h1 class="section-title section-title--lg">Support Centre</h1>
+      <p class="support-hero-desc">Find answers, report bugs, and get back in the air fast.</p>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq">
+    <div class="container">
+      <div class="faq-layout">
+
+        <!-- Sidebar -->
+        <aside>
+          <p class="faq-sidebar-title">Categories</p>
+          <ul class="faq-sidebar-nav">
+            <li><a href="#getting-started" class="active">Getting Started</a></li>
+            <li><a href="#controls">Controls & Inputs</a></li>
+            <li><a href="#technical">Technical Issues</a></li>
+            <li><a href="#gameplay">Gameplay</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+          </ul>
+        </aside>
+
+        <!-- FAQ Content -->
+        <div>
+
+          <!-- 01 - Getting Started -->
+          <div class="faq-section reveal" id="getting-started">
+            <p class="faq-section-num">01 — Getting Started</p>
+            <h2 class="faq-section-title">Installation & Setup</h2>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                How do I install Firehawk FPV?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Purchase and download Firehawk FPV through the Steam Store. Once purchased, it will appear in your Steam Library. Click Install, and Steam will handle the rest. Make sure you have at least 12 GB of free disk space.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                What are the minimum system requirements?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Minimum: Windows 10 64-bit, Intel i5-8400 / AMD Ryzen 5 2600, 8 GB RAM, NVIDIA GTX 1060 / AMD RX 580, 12 GB storage. Recommended: Windows 10/11 64-bit, Intel i7-10700 / AMD Ryzen 7 3700X, 16 GB RAM, NVIDIA RTX 2070 / AMD RX 5700 XT.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                I'm new to FPV — where should I start?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Start with the in-game tutorial which covers basic flight controls, combat, and drone customisation. After that, we recommend joining the Discord #controller-setup channel where veteran pilots can help you dial in your settings.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Does the game have a tutorial?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Yes! Firehawk FPV includes an interactive tutorial that walks you through flight mechanics, weapon systems, and the upgrade loop. It's accessible from the main menu at any time.</div>
+              </div>
+            </div>
+            <div class="faq-section-divider"></div>
+          </div>
+
+          <!-- 02 - Controls -->
+          <div class="faq-section reveal" id="controls">
+            <p class="faq-section-num">02 — Controls & Input</p>
+            <h2 class="faq-section-title">Configuring Your Setup</h2>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                What input methods are supported?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Firehawk FPV supports full FPV transmitters (via USB or dongle), standard game controllers (Xbox, PlayStation, and generic), and mouse & keyboard. FPV transmitters provide the most authentic experience.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                How do I set up my FPV transmitter?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">For a full guide on setting up your FPV transmitter — including USB connection, calibration, stick mapping, and troubleshooting — visit our dedicated Controller Support page. <br><br><a href="controller-support.html" class="faq-guide-link">Controller Support Guide →</a></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Can I remap controls?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Yes. All control inputs can be fully remapped in Settings → Controls. This applies to all input methods — FPV transmitter, controller, and keyboard/mouse.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                My controller isn't being detected.
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">If your controller or FPV transmitter isn't being detected, our Controller Support page covers common fixes including driver updates, USB port troubleshooting, and dongle compatibility. <br><br><a href="controller-support.html" class="faq-guide-link">Controller Support Guide →</a></div>
+              </div>
+            </div>
+            <div class="faq-section-divider"></div>
+          </div>
+
+          <!-- 03 - Technical -->
+          <div class="faq-section reveal" id="technical">
+            <p class="faq-section-num">03 — Technical Issues</p>
+            <h2 class="faq-section-title">Troubleshooting</h2>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                The game crashes on startup.
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Verify your game files through Steam (right-click → Properties → Installed Files → Verify). Update your GPU drivers to the latest version. If the crash persists, check for crash logs in the game's install directory and report them via the bug report form.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                I'm experiencing low FPS or stuttering.
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Lower your graphics settings in-game, particularly shadow quality and post-processing effects. Ensure no background applications are consuming GPU resources. For VR-ready rigs, performance should be smooth on High settings at 1080p.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                How do I report a bug?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Use the #bug-reports channel on our Discord server, or visit the Steam Discussions bug report thread. Please include your system specs, a description of the issue, and steps to reproduce it. Screenshots or video clips are very helpful.</div>
+              </div>
+            </div>
+            <div class="faq-section-divider"></div>
+          </div>
+
+          <!-- 04 - Gameplay -->
+          <div class="faq-section reveal" id="gameplay">
+            <p class="faq-section-num">04 — Gameplay & Progression</p>
+            <h2 class="faq-section-title">Missions, Drones & Upgrades</h2>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Do I lose all progress when I die?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Death resets your current run, but permanent upgrades, unlocked drones, and discovered blueprints carry over between runs. Each death makes your next attempt stronger through the meta-progression system.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                How do I unlock new drones?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">New drones are unlocked by completing missions and destroying enemies to gain points and spending it at the drone workshop between runs. Some drones require reaching specific wave milestones or defeating certain bosses.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                What is Survival Mode?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Survival Mode is an endless wave-based challenge where difficulty escalates with each wave. Compete against other pilots on the global leaderboard. It's unlocked after completing the first story mission.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Are there regular content updates?
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Yes. TruePlayers releases regular updates including new maps, drones, weapons, and gameplay tweaks. The team is currently gearing up for the multiplayer release — a multi-phase rollout starting with private alpha testing on Discord, followed by open alpha, open beta, and a full launch featuring competitive matchmaking and co-op survival mode. Join the <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank" style="color: var(--orange);">Discord server</a> to get involved in testing and follow the #announcements channel for the latest updates.</div>
+              </div>
+            </div>
+            <div class="faq-section-divider"></div>
+          </div>
+
+          <!-- 05 - Contact -->
+          <div class="faq-section reveal" id="contact-us">
+            <p class="faq-section-num">05 — Contact Us</p>
+            <h2 class="faq-section-title">Get in Touch</h2>
+            <div class="contact-grid reveal-stagger">
+              <div class="contact-card">
+                <img src="assets/icons/Discussions.png" alt="" class="contact-card-icon">
+                <h3 class="contact-card-title">Steam Discussions</h3>
+                <p class="contact-card-text">The fastest route to help. Post your issue and get responses from the dev team and experienced community members.</p>
+                <a href="https://steamcommunity.com/app/3365170/discussions/" target="_blank" class="contact-card-link">Open discussions →</a>
+              </div>
+              <div class="contact-card">
+                <img src="assets/icons/Discord_New.png" alt="" class="contact-card-icon">
+                <h3 class="contact-card-title">Discord Server</h3>
+                <p class="contact-card-text">Join the community server for real-time help, patch notes, and direct access to the TruePlayers dev team.</p>
+                <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank" class="contact-card-link">Join the Discord →</a>
+              </div>
+              <div class="contact-card">
+                <img src="assets/icons/Steam_Circled.png" alt="" class="contact-card-icon">
+                <h3 class="contact-card-title">Steam Support</h3>
+                <p class="contact-card-text">For purchase issues, refunds, or account-related problems, contact Valve directly through the Steam support portal.</p>
+                <a href="https://steamcommunity.com/app/3365170/" target="_blank" class="contact-card-link">Steam Support →</a>
+              </div>
+              <div class="contact-card">
+                <img src="assets/icons/Engineer_Victory.png" alt="" class="contact-card-icon">
+                <h3 class="contact-card-title">Bug Reports</h3>
+                <p class="contact-card-text">Found a reproducible bug? Post in the dedicated thread with your specs and steps to reproduce. The team patches regularly.</p>
+                <a href="report.html" class="contact-card-link">Report a bug →</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk FPV" style="height: 36px; width: auto;">
+        </div>
+        <div class="footer-socials">
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank"><img src="assets/icons/Steam_Circled.png" alt="Steam"></a>
+          <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank"><img src="assets/icons/Discord_New.png" alt="Discord"></a>
+          <a href="#"><img src="assets/icons/Reddit.png" alt="Reddit"></a>
+          <a href="#"><img src="assets/icons/YouTube.png" alt="YouTube"></a>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div>
+          <h4 class="footer-col-title">Main</h4>
+          <ul class="footer-col-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">Trailer</a></li>
+            <li><a href="index.html#pillars">Features</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-col-links">
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="report.html">Report a Bug</a></li>
+            <li><a href="controller-support.html">Controller Support</a></li>
+            <li><a href="https://steamcommunity.com/app/3365170/" target="_blank">Steam Community</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2025 TruePlayers. All rights reserved.</span>
+        <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          Back to top <span class="arrow"><img src="assets/icons/Up_Arrow.png" alt="&uarr;"></span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleAccordion(trigger) {
+      const item = trigger.parentElement;
+      const body = item.querySelector('.accordion-body');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.accordion-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.accordion-body').style.maxHeight = '0';
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    }
+
+    // Scroll-based sidebar category highlighting
+    (function() {
+      const sections = document.querySelectorAll('.faq-section');
+      const navLinks = document.querySelectorAll('.faq-sidebar-nav a');
+      
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(section => observer.observe(section));
+    })();
+  </script>
+  <script>
+    // Page transitions — fade out only when navigating to a different page
+    document.addEventListener("click", function(e) {
+      var link = e.target.closest("a");
+      if (!link) return;
+      var href = link.getAttribute("href");
+      if (!href) return;
+      // Skip external links and new-tab links
+      if (href.startsWith("http") || link.target === "_blank") return;
+      // Skip pure anchor links (same-page scroll)
+      if (href.startsWith("#")) return;
+      // Skip links to the current page (e.g. index.html#gallery on index.html)
+      var currentPage = window.location.pathname.split("/").pop() || "index.html";
+      var targetPage = href.split("#")[0];
+      if (targetPage === currentPage || targetPage === "") return;
+      // This is a page change — fade out then navigate
+      e.preventDefault();
+      document.body.classList.add("page-exit");
+      setTimeout(function() { window.location.href = href; }, 200);
+    });
+  </script>
+
+  <script>
+    // Scroll reveal animations
+    (function() {
+      var reveals = document.querySelectorAll('.reveal, .reveal-stagger, .reveal-left, .reveal-right, .reveal-scale');
+      if (!reveals.length) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>

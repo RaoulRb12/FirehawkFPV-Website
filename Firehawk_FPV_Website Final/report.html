@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Bug — Firehawk FPV | Bug Report Form</title>
+  <meta name="description" content="Found a bug in Firehawk FPV? Submit a detailed report to help the TruePlayers dev team investigate and fix issues faster.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Report a Bug — Firehawk FPV | Bug Report Form">
+  <meta property="og:description" content="Found a bug in Firehawk FPV? Submit a detailed report to help the TruePlayers dev team investigate and fix issues faster.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/Firehawk_Logo_Hero.png">
+  <meta property="og:site_name" content="Firehawk FPV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Report a Bug — Firehawk FPV | Bug Report Form">
+  <meta name="twitter:description" content="Found a bug in Firehawk FPV? Submit a detailed report to help the TruePlayers dev team investigate and fix issues faster.">
+  <meta name="twitter:image" content="assets/images/Firehawk_Logo_Hero.png">
+  <meta name="theme-color" content="#FF5500">
+  <link rel="icon" type="image/png" href="assets/images/Firehawk_Favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ========================================
+       BUG REPORT — Hero
+       ======================================== */
+    .bug-hero {
+      padding: 140px 0 60px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255, 85, 0, 0.06) 0%, var(--bg) 100%);
+    }
+
+    .bug-hero .section-title {
+      margin-bottom: 10px;
+    }
+
+    .bug-hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       BUG REPORT — Form
+       ======================================== */
+    .bug-form-section {
+      padding: 60px 0 100px;
+    }
+
+    .bug-form-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .bug-form-layout aside {
+      position: sticky;
+      top: 100px;
+    }
+
+    /* Sidebar */
+    .bug-sidebar-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .bug-sidebar-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .bug-sidebar-note {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+    }
+
+    .bug-sidebar-note-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .bug-sidebar-note p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .bug-form {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-label .required {
+      color: var(--orange);
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--orange);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23555566' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-select option {
+      background: var(--bg-accent);
+      color: var(--text);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    /* File upload */
+    .file-upload {
+      border: 1px dashed var(--border);
+      border-radius: 4px;
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s ease, background 0.3s ease;
+      position: relative;
+    }
+
+    .file-upload:hover {
+      border-color: var(--orange);
+      background: rgba(255, 85, 0, 0.03);
+    }
+
+    .file-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-upload-icon {
+      font-size: 24px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .file-upload-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .file-upload-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Submit area */
+    .form-submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-disclaimer {
+      font-size: 12px;
+      color: var(--text-dim);
+      max-width: 400px;
+      line-height: 1.5;
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .form-success h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .form-success p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       BUG REPORT — Responsive
+       ======================================== */
+    @media (max-width: 1024px) {
+      .bug-hero { padding: 120px 0 40px; }
+      .bug-form-section { padding: 40px 0 60px; }
+      .bug-form-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .bug-form-layout aside {
+        position: static;
+      }
+      .form-row { grid-template-columns: 1fr; }
+      .form-submit-row {
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .form-submit-row .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .form-disclaimer {
+        max-width: none;
+        text-align: center;
+      }
+      .file-upload {
+        padding: 24px 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bug-hero .section-title {
+        font-size: 28px;
+      }
+      .bug-hero-desc {
+        font-size: 13px;
+      }
+      .form-input,
+      .form-select,
+      .form-textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk FPV">
+      </a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">Trailer</a></li>
+        <li><a href="index.html#pillars">Features</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li class="nav-dropdown">
+          <a href="support.html" class="active">Support <svg class="nav-dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-menu-inner">
+              <a href="support.html">FAQ</a>
+              <a href="controller-support.html">Controller Support</a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-mobile-steam" style="display:none;">
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="nav-steam-btn nav-steam-btn-mobile">
+            <img src="assets/icons/Steam_Circled.png" alt="Steam">
+            View on Steam Store
+          </a>
+        </li>
+      </ul>
+      <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="nav-steam-btn nav-steam-btn-desktop">
+        <img src="assets/icons/Steam_Circled.png" alt="Steam">
+        View on Steam Store
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== BUG REPORT HERO ===== -->
+  <section class="bug-hero">
+    <div class="container">
+      <p class="section-label">Support</p>
+      <h1 class="section-title section-title--lg">Report a Bug</h1>
+      <p class="bug-hero-desc">Found something broken? Help us squash it. Fill out the form below with as much detail as possible and our dev team will investigate.</p>
+    </div>
+  </section>
+
+  <!-- ===== BUG REPORT FORM ===== -->
+  <section class="bug-form-section">
+    <div class="container">
+      <div class="bug-form-layout reveal">
+
+        <!-- Sidebar -->
+        <aside>
+          <p class="bug-sidebar-title">Before You Report</p>
+          <p class="bug-sidebar-text">Check the <a href="support.html" style="color: var(--orange);">Support Centre</a> to see if your issue is already covered. If not, fill out the form and we'll get on it.</p>
+          
+          <div class="bug-sidebar-note reveal" style="margin-bottom: 16px;">
+            <h4 class="bug-sidebar-note-title">What makes a good report?</h4>
+            <p>Include clear steps to reproduce the issue, your system specs, and a screenshot or video if possible. The more detail you give, the faster we can fix it.</p>
+          </div>
+
+          <div class="bug-sidebar-note">
+            <h4 class="bug-sidebar-note-title">Response time</h4>
+            <p>Bug reports are triaged daily by the dev team. Critical issues are patched in hotfixes. Check the Discord #announcements channel for patch notes.</p>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div>
+          <div class="bug-form" id="bugForm">
+            <!-- Row: Name + Email -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Name / Username <span class="required">*</span></label>
+                <input type="text" class="form-input" placeholder="e.g. FluxPilot_99" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" class="form-input" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <!-- Row: Platform + Category -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Platform <span class="required">*</span></label>
+                <select class="form-select" required>
+                  <option value="" disabled selected>Select your platform</option>
+                  <option>Windows 10</option>
+                  <option>Windows 11</option>
+                  <option>Steam Deck</option>
+                  <option>Linux (Proton)</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bug Category <span class="required">*</span></label>
+                <select class="form-select" required>
+                  <option value="" disabled selected>Select a category</option>
+                  <option>Crash / Freeze</option>
+                  <option>Performance (FPS / Stuttering)</option>
+                  <option>Controls / Input</option>
+                  <option>Gameplay / Balance</option>
+                  <option>Visual / Graphics</option>
+                  <option>Audio</option>
+                  <option>UI / Menus</option>
+                  <option>Multiplayer / Co-op</option>
+                  <option>Save Data / Progression</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bug Title -->
+            <div class="form-group">
+              <label class="form-label">Bug Summary <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="Short description of the issue" required>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label class="form-label">Detailed Description <span class="required">*</span></label>
+              <textarea class="form-textarea" placeholder="What happened? What did you expect to happen instead?" required></textarea>
+            </div>
+
+            <!-- Steps to Reproduce -->
+            <div class="form-group">
+              <label class="form-label">Steps to Reproduce</label>
+              <textarea class="form-textarea" placeholder="1. Open the game&#10;2. Start a mission on [map name]&#10;3. Use [weapon/ability]&#10;4. Bug occurs when..."></textarea>
+            </div>
+
+            <!-- System Specs -->
+            <div class="form-group">
+              <label class="form-label">System Specs</label>
+              <textarea class="form-textarea" placeholder="CPU, GPU, RAM, OS version, controller type (if relevant)"></textarea>
+            </div>
+
+            <!-- File Upload -->
+            <div class="form-group">
+              <label class="form-label">Screenshots or Video</label>
+              <div class="file-upload">
+                <input type="file" accept="image/*,video/*" multiple>
+                <div class="file-upload-icon">📎</div>
+                <div class="file-upload-text">Drop files here or click to browse</div>
+                <div class="file-upload-hint">PNG, JPG, MP4 — Max 25 MB per file</div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit-row">
+              <p class="form-disclaimer">Your report will be sent to the TruePlayers development team. We may follow up via email if we need more information.</p>
+              <button type="button" class="btn btn-orange" onclick="submitBugReport()">Submit Report</button>
+            </div>
+          </div>
+
+          <!-- Success State -->
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">✓</div>
+            <h3>Report Submitted</h3>
+            <p>Thanks for helping us improve Firehawk. Your report has been sent to the dev team. If we need more details, we'll reach out via email.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk FPV" style="height: 36px; width: auto;">
+        </div>
+        <div class="footer-socials">
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank"><img src="assets/icons/Steam_Circled.png" alt="Steam"></a>
+          <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank"><img src="assets/icons/Discord_New.png" alt="Discord"></a>
+          <a href="#"><img src="assets/icons/Reddit.png" alt="Reddit"></a>
+          <a href="#"><img src="assets/icons/YouTube.png" alt="YouTube"></a>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div>
+          <h4 class="footer-col-title">Main</h4>
+          <ul class="footer-col-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">Trailer</a></li>
+            <li><a href="index.html#pillars">Features</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-col-links">
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="report.html">Report a Bug</a></li>
+            <li><a href="controller-support.html">Controller Support</a></li>
+            <li><a href="https://steamcommunity.com/app/3365170/" target="_blank">Steam Community</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2025 TruePlayers. All rights reserved.</span>
+        <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          Back to top <span class="arrow"><img src="assets/icons/Up_Arrow.png" alt="&uarr;"></span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function submitBugReport() {
+      const form = document.getElementById('bugForm');
+      const success = document.getElementById('formSuccess');
+      // Simple validation check
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(el => {
+        if (!el.value || el.value === '') {
+          el.style.borderColor = '#ff5500';
+          valid = false;
+          setTimeout(() => { el.style.borderColor = ''; }, 2000);
+        }
+      });
+      if (!valid) return;
+      
+      form.style.display = 'none';
+      success.classList.add('show');
+    }
+  </script>
+  <script>
+    // Page transitions — fade out only when navigating to a different page
+    document.addEventListener("click", function(e) {
+      var link = e.target.closest("a");
+      if (!link) return;
+      var href = link.getAttribute("href");
+      if (!href) return;
+      // Skip external links and new-tab links
+      if (href.startsWith("http") || link.target === "_blank") return;
+      // Skip pure anchor links (same-page scroll)
+      if (href.startsWith("#")) return;
+      // Skip links to the current page (e.g. index.html#gallery on index.html)
+      var currentPage = window.location.pathname.split("/").pop() || "index.html";
+      var targetPage = href.split("#")[0];
+      if (targetPage === currentPage || targetPage === "") return;
+      // This is a page change — fade out then navigate
+      e.preventDefault();
+      document.body.classList.add("page-exit");
+      setTimeout(function() { window.location.href = href; }, 200);
+    });
+  </script>
+
+  <script>
+    // Scroll reveal animations
+    (function() {
+      var reveals = document.querySelectorAll('.reveal, .reveal-stagger, .reveal-left, .reveal-right, .reveal-scale');
+      if (!reveals.length) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firehawk FPV — Drone Fighter | FPV Combat Game on Steam</title>
+  <meta name="description" content="Pilot advanced FPV combat drones through intense aerial battles. Master the skies, engineer your loadout, and rise to the challenge. Available on Steam.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Firehawk FPV — Drone Fighter | FPV Combat Game on Steam">
+  <meta property="og:description" content="Pilot advanced FPV combat drones through intense aerial battles. Master the skies, engineer your loadout, and rise to the challenge. Available on Steam.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/Firehawk_Logo_Hero.png">
+  <meta property="og:site_name" content="Firehawk FPV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firehawk FPV — Drone Fighter | FPV Combat Game on Steam">
+  <meta name="twitter:description" content="Pilot advanced FPV combat drones through intense aerial battles. Master the skies, engineer your loadout, and rise to the challenge. Available on Steam.">
+  <meta name="twitter:image" content="assets/images/Firehawk_Logo_Hero.png">
+  <meta name="theme-color" content="#FF5500">
+  <link rel="icon" type="image/png" href="assets/images/Firehawk_Favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ========================================
+       HOME — Hero
+       ======================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/images/Firehawk_Hero_Background.png') center center / cover no-repeat;
+      z-index: 0;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 12, 14, 0.45) 0%,
+        rgba(12, 12, 14, 0.3) 40%,
+        rgba(12, 12, 14, 0.6) 70%,
+        rgba(12, 12, 14, 1) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      padding: 0 24px;
+    }
+
+    .hero-logo {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto 32px;
+      animation: heroFadeUp 0.5s ease 0.1s both;
+    }
+
+    .hero-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 36px;
+      line-height: 1.8;
+      animation: heroFadeUp 0.5s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: heroFadeUp 0.5s ease 0.3s both;
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-trailer {
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .btn-trailer:hover {
+      background: rgba(0, 0, 0, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-trailer svg {
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       HOME — About / Trailer
+       ======================================== */
+    .about {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+
+    .about .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-video {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 16 / 9;
+    }
+
+    .about-video img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-right {
+      min-width: 0;
+    }
+
+    .about-video .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .about-video:hover .play-btn {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--orange-hover);
+    }
+
+    .play-btn::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+
+    .about-right .section-label { margin-bottom: 6px; }
+    .about-right .section-title { margin-bottom: 20px; }
+
+    .about-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ========================================
+       HOME — Core Pillars
+       ======================================== */
+    .pillars {
+      padding: 80px 0 100px;
+      background: var(--bg);
+    }
+
+    .pillars-header {
+      margin-bottom: 48px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .pillar-card {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: left;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-orange);
+      transform: translateY(-4px);
+    }
+
+    .pillar-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .pillar-icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 18px;
+      filter: brightness(0) invert(1);
+    }
+
+    .pillar-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .pillar-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Input method row */
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .input-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 18px;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-tag:hover {
+      border-color: var(--border-orange);
+    }
+
+    .input-tag img {
+      width: 22px;
+      height: 22px;
+      filter: brightness(0) invert(1);
+    }
+
+    .input-tag-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .input-tag-icon-orange {
+      filter: brightness(0) invert(0.5) sepia(1) hue-rotate(-10deg) saturate(8);
+    }
+
+    /* ========================================
+       HOME — Multiplayer Roadmap
+       ======================================== */
+    .roadmap {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+
+    .roadmap-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .roadmap-header .section-title {
+      margin-bottom: 16px;
+    }
+
+    .roadmap-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .roadmap-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    /* Progress bar behind the cards */
+    .roadmap-timeline::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .roadmap-timeline::after {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 12.5%;
+      height: 3px;
+      background: var(--orange);
+      z-index: 1;
+    }
+
+    .roadmap-phase {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roadmap-marker {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      background: var(--bg);
+      margin: 0 auto 32px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .roadmap-marker::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .roadmap-phase.active .roadmap-marker {
+      border-color: var(--orange);
+      box-shadow: 0 0 16px rgba(255, 85, 0, 0.35);
+    }
+
+    .roadmap-phase.active .roadmap-marker::after {
+      background: var(--orange);
+    }
+
+    .roadmap-phase.completed .roadmap-marker {
+      border-color: var(--orange);
+      background: var(--orange);
+    }
+
+    .roadmap-phase.completed .roadmap-marker::after {
+      background: #fff;
+    }
+
+    .roadmap-card {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px 20px;
+      text-align: left;
+      transition: border-color 0.3s ease;
+      flex: 1;
+    }
+
+    .roadmap-phase.active .roadmap-card {
+      border-color: var(--orange);
+    }
+
+    .roadmap-phase-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .roadmap-phase.active .roadmap-phase-label {
+      color: var(--orange);
+    }
+
+    .roadmap-phase-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .roadmap-phase-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .roadmap-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .roadmap-cta-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ========================================
+       HOME — Gallery
+       ======================================== */
+    .gallery {
+      padding: 80px 0;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      max-width: none;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 var(--side-pad);
+      margin-bottom: 32px;
+    }
+
+    .gallery-hint {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 var(--side-pad);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-track:active {
+      cursor: grabbing;
+    }
+
+    .gallery-slide {
+      flex: 0 0 calc((100vw - 232px) / 1.9);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      transition: filter 0.3s ease, transform 0.4s ease;
+    }
+
+    .gallery-slide {
+      cursor: pointer;
+    }
+
+    .gallery-slide:hover img {
+      filter: brightness(1.1);
+      transform: scale(1.03);
+    }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      width: 100%;
+      padding: 0 var(--side-pad);
+    }
+
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .gallery-dot.active {
+      background: var(--orange);
+    }
+
+    .gallery-view-more {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px auto 0;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-view-more:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* ========================================
+       HOME — Community CTA
+       ======================================== */
+    .community-cta {
+      padding: 80px 0;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .community-cta .cta-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+    }
+
+    .community-cta .section-title {
+      margin-bottom: 14px;
+    }
+
+    .community-cta-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .community-cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================
+       HOME — Support Centre
+       ======================================== */
+    .support-preview {
+      padding: 80px 0 100px;
+      background: var(--bg);
+    }
+
+    .support-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+    }
+
+    .support-nav-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 5px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .support-nav-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .support-card {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px 28px;
+      transition: border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .support-card:hover {
+      border-color: var(--border-orange);
+    }
+
+    .support-card-icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 18px;
+      filter: brightness(0) invert(1);
+    }
+
+    .support-card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .support-card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .support-card-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange);
+      transition: color 0.3s ease;
+    }
+
+    .support-card-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .support-card-link:hover {
+      color: var(--orange-hover);
+    }
+
+    /* ========================================
+       LIGHTBOX OVERLAY
+       ======================================== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: rgba(245, 245, 245, 0.1);
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(245, 245, 245, 0.25);
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: rgba(245, 245, 245, 0.1);
+      border-radius: 5px;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .lightbox-arrow:hover {
+      background: rgba(245, 245, 245, 0.25);
+    }
+
+    .lightbox-arrow--left { left: 32px; }
+    .lightbox-arrow--right { right: 32px; }
+
+    .lightbox-img {
+      max-width: 85vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    .lightbox-video {
+      width: 85vw;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .lightbox-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .lightbox-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .lightbox-dot.active {
+      background: var(--orange);
+    }
+
+    /* Gallery carousel hover arrows */
+    .gallery-track-wrapper {
+      position: relative;
+    }
+
+    .gallery-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      opacity: 0;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .gallery-track-wrapper:hover .gallery-nav-arrow {
+      opacity: 1;
+    }
+
+    .gallery-nav-arrow:hover {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .gallery-nav-arrow--left { left: 50px; }
+    .gallery-nav-arrow--right { right: 50px; }
+
+    /* ========================================
+       HOME — Responsive
+       ======================================== */
+    @media (max-width: 1024px) {
+      .about .container { padding: 0 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about .stats-row { justify-content: flex-start; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .input-row { grid-template-columns: repeat(2, 1fr); }
+      .support-grid { grid-template-columns: 1fr; }
+
+      /* Roadmap: stack to 2x2 */
+      .roadmap-timeline { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+      .roadmap-timeline::before { display: none; }
+      .roadmap-timeline::after { display: none; }
+      .roadmap-header { max-width: none; }
+
+      .hero-logo { max-width: 320px; width: 80%; }
+      .hero-content { max-width: 100%; }
+
+      /* Gallery: stacked 3 images + view more */
+      .gallery { overflow: visible; }
+      .gallery-header { padding: 0 24px; }
+      .gallery-hint { display: none; }
+      .gallery-clone { display: none !important; }
+      .gallery-track-wrapper { overflow: visible; }
+      .gallery-track {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 24px;
+        overflow: visible;
+        cursor: default;
+      }
+      .gallery-slide {
+        flex: none;
+        width: 100%;
+        border-radius: 6px;
+      }
+      .gallery-slide:nth-child(n+4):not(.gallery-revealed) {
+        display: none;
+      }
+      .gallery-nav-arrow { display: none !important; }
+      .gallery-dots { display: none; }
+      .gallery-view-more { display: flex !important; }
+
+      .lightbox-arrow--left { left: 12px; }
+      .lightbox-arrow--right { right: 12px; }
+      .lightbox-close { top: 12px; right: 12px; }
+    }
+
+    @media (max-width: 600px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+      .hero-tagline { font-size: 12px; letter-spacing: 2px; }
+      .roadmap-timeline { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk FPV">
+      </a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">Trailer</a></li>
+        <li><a href="index.html#pillars">Features</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li class="nav-dropdown">
+          <a href="support.html">Support <svg class="nav-dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-menu-inner">
+              <a href="support.html">FAQ</a>
+              <a href="controller-support.html">Controller Support</a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-mobile-steam" style="display:none;">
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="nav-steam-btn nav-steam-btn-mobile">
+            <img src="assets/icons/Steam_Circled.png" alt="Steam">
+            View on Steam Store
+          </a>
+        </li>
+      </ul>
+      <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="nav-steam-btn nav-steam-btn-desktop">
+        <img src="assets/icons/Steam_Circled.png" alt="Steam">
+        View on Steam Store
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk — FPV Drone Fighter" class="hero-logo">
+      <p class="hero-tagline">Weave through gunfire. Master aerial combat. Rain destruction from above.<br>The skies are yours to conquer.</p>
+      <div class="hero-btns">
+        <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="btn btn-steam">
+          <img src="assets/icons/Steam_Circled.png" alt="">
+          Play on Steam
+        </a>
+        <a href="#about" class="btn btn-trailer">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0L12 7L0 14V0Z" fill="#FF5500"/>
+          </svg>
+          Watch Trailer
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-video reveal-left">
+          <img src="assets/images/Firehawk_Trailer_Thumbnail.jpg" alt="Watch trailer">
+          <div class="play-btn"></div>
+        </div>
+        <div class="about-right reveal-right">
+          <p class="section-label">About the Game</p>
+          <h2 class="section-title section-title--lg">You Are a Force of<br><span style="color: var(--orange);">Nature</span></h2>
+          <p class="about-desc">Pilot advanced FPV combat drones through intense missions where every second is explosive mayhem. Death sends you back to base — but your luck, skills, and power grow with every run.</p>
+          <div class="stats-row" style="margin-bottom: 28px;">
+            <div class="stat" style="padding-left: 0;">
+              <div class="stat-value">388</div>
+              <div class="stat-label">Reviews</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">93%</div>
+              <div class="stat-label">Positive</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">2025</div>
+              <div class="stat-label">Release</div>
+            </div>
+          </div>
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank" class="btn btn-steam btn--sm">
+            <img src="assets/icons/Steam_Circled.png" alt="">
+            View on Steam Store
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE PILLARS ===== -->
+  <section class="pillars" id="pillars">
+    <div class="container">
+      <div class="pillars-header reveal">
+        <p class="section-label">Core Pillars</p>
+        <h2 class="section-title section-title--md">Master the Combat Loop</h2>
+      </div>
+
+      <div class="pillars-grid reveal-stagger">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <img src="assets/icons/Master_The_Skies.png" alt="" class="pillar-icon">
+          <h3 class="pillar-title">Master the Skies</h3>
+          <p class="pillar-text">High-speed combat that rewards skill and courage. Dive through obstacles, chain perfect attack runs, and strike from impossible angles. Go loud or surgical — the choice is yours.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <img src="assets/icons/Engineer_Victory.png" alt="" class="pillar-icon">
+          <h3 class="pillar-title">Engineer Victory</h3>
+          <p class="pillar-text">Your drone is your canvas. Mix weapons, discover deadly combinations, and tune your builds between missions. From swift interceptors to heavy gunships — craft the perfect killing machine.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <img src="assets/icons/Command_Conquer.png" alt="" class="pillar-icon">
+          <h3 class="pillar-title">Command & Conquer</h3>
+          <p class="pillar-text">Turn combat spoils into lasting power. Capture drone bases, unlock new drones, and develop advanced weapons. Every run makes you stronger with each piece of salvage recovered.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">04</div>
+          <img src="assets/icons/Rise_To_The_Challenge.png" alt="" class="pillar-icon">
+          <h3 class="pillar-title">Rise to the Challenge</h3>
+          <p class="pillar-text">Each mission brings new threats — aerial engagements, strike positions, tight industrial zones, and open wastelands. The path to the final boss is brutal. Your arsenal makes it possible.</p>
+        </div>
+      </div>
+
+      <div class="input-row reveal-stagger">
+        <div class="input-tag">
+          <img src="assets/icons/FPV_Controller.png" alt="" class="input-tag-icon-orange">
+          <span class="input-tag-label">Full FPV Controller</span>
+        </div>
+        <div class="input-tag">
+          <img src="assets/icons/Console_Controller.png" alt="" class="input-tag-icon-orange">
+          <span class="input-tag-label">Console Controller</span>
+        </div>
+        <div class="input-tag">
+          <img src="assets/icons/Keyboard.png" alt="" class="input-tag-icon-orange">
+          <span class="input-tag-label">Mouse & Keyboard</span>
+        </div>
+        <div class="input-tag">
+          <img src="assets/icons/Leaderboard.png" alt="" class="input-tag-icon-orange">
+          <span class="input-tag-label">Leaderboards</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MULTIPLAYER ROADMAP ===== -->
+  <section class="roadmap">
+    <div class="container">
+      <div class="roadmap-header reveal">
+        <p class="section-label">Coming Soon</p>
+        <h2 class="section-title section-title--md">Multiplayer Update</h2>
+        <p class="roadmap-desc">We're gearing up for our multiplayer release. This is a multi-phase plan in which we work with the community to develop the best possible multiplayer version of this FPV fighter game.</p>
+      </div>
+
+      <div class="roadmap-timeline reveal-stagger">
+        <div class="roadmap-phase active">
+          <div class="roadmap-marker"></div>
+          <div class="roadmap-card">
+            <p class="roadmap-phase-label">Phase 1 — Now</p>
+            <h3 class="roadmap-phase-title">Private Alpha Discord Testing</h3>
+            <p class="roadmap-phase-text">Testing the technical quality of multiplayer. Can you fly and shoot each other smoothly? Join the Discord to help test and give feedback on early game modes.</p>
+          </div>
+        </div>
+        <div class="roadmap-phase">
+          <div class="roadmap-marker"></div>
+          <div class="roadmap-card">
+            <p class="roadmap-phase-label">Phase 2</p>
+            <h3 class="roadmap-phase-title">Open Alpha Multiplayer</h3>
+            <p class="roadmap-phase-text">A collection of the most popular game modes and community suggestions in their raw form. This phase helps determine which modes the community enjoys most.</p>
+          </div>
+        </div>
+        <div class="roadmap-phase">
+          <div class="roadmap-marker"></div>
+          <div class="roadmap-card">
+            <p class="roadmap-phase-label">Phase 3</p>
+            <h3 class="roadmap-phase-title">Open Beta</h3>
+            <p class="roadmap-phase-text">A much more tailored and polished experience, leaning heavily into the most popular game modes discovered during the Alpha phase.</p>
+          </div>
+        </div>
+        <div class="roadmap-phase">
+          <div class="roadmap-marker"></div>
+          <div class="roadmap-card">
+            <p class="roadmap-phase-label">Phase 4</p>
+            <h3 class="roadmap-phase-title">Full Multiplayer Release</h3>
+            <p class="roadmap-phase-text">The big launch. Proper matchmaking, a final competitive game mode with esports ambitions, releasing alongside Co-op Survival mode.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-cta reveal">
+        <p class="roadmap-cta-text">If you'd like to be part of our private alpha testing, join the Discord to get involved.</p>
+        <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank" class="btn btn-discord">
+          <img src="assets/icons/Discord_New.png" alt="">
+          Join Discord
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header reveal">
+      <div>
+        <p class="section-label">Gallery</p>
+        <h2 class="section-title section-title--md">Combat in Action</h2>
+      </div>
+      <span class="gallery-hint">Drag to explore</span>
+    </div>
+    <div class="gallery-track-wrapper">
+      <div class="gallery-track" id="galleryTrack">
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_1.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_2.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_3.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_4.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_5.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_6.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_7.jpg" alt="Combat screenshot" draggable="false"></div>
+        <div class="gallery-slide"><img src="assets/images/Firehawk_Screenshot_8.jpg" alt="Combat screenshot" draggable="false"></div>
+      </div>
+      <button class="gallery-nav-arrow gallery-nav-arrow--left" id="galArrowLeft">‹</button>
+      <button class="gallery-nav-arrow gallery-nav-arrow--right" id="galArrowRight">›</button>
+    </div>
+    <div class="gallery-dots">
+      <button class="gallery-dot active"></button>
+      <button class="gallery-dot"></button>
+      <button class="gallery-dot"></button>
+      <button class="gallery-dot"></button>
+      <button class="gallery-dot"></button>
+      <button class="gallery-dot"></button>
+      <button class="gallery-dot"></button>
+      <button class="gallery-dot"></button>
+    </div>
+    <button class="gallery-view-more" id="galleryViewMore" onclick="toggleGallery()">See More ↓</button>
+  </section>
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-arrow lightbox-arrow--left" id="lightboxPrev">‹</button>
+    <button class="lightbox-arrow lightbox-arrow--right" id="lightboxNext">›</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" style="display:none;">
+    <iframe class="lightbox-video" id="lightboxVideo" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:none;"></iframe>
+    <div class="lightbox-dots" id="lightboxDots"></div>
+  </div>
+
+  <script>
+    // ====== LIGHTBOX ======
+    (function() {
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbVideo = document.getElementById('lightboxVideo');
+      const lbClose = document.getElementById('lightboxClose');
+      const lbPrev = document.getElementById('lightboxPrev');
+      const lbNext = document.getElementById('lightboxNext');
+      const lbDotsContainer = document.getElementById('lightboxDots');
+
+      const galleryImages = [
+        'assets/images/Firehawk_Screenshot_1.jpg',
+        'assets/images/Firehawk_Screenshot_2.jpg',
+        'assets/images/Firehawk_Screenshot_3.jpg',
+        'assets/images/Firehawk_Screenshot_4.jpg',
+        'assets/images/Firehawk_Screenshot_5.jpg',
+        'assets/images/Firehawk_Screenshot_6.jpg',
+        'assets/images/Firehawk_Screenshot_7.jpg',
+        'assets/images/Firehawk_Screenshot_8.jpg'
+      ];
+      let currentIndex = 0;
+      let mode = 'image';
+
+      // Build lightbox dots
+      galleryImages.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'lightbox-dot';
+        dot.addEventListener('click', e => { e.stopPropagation(); openImage(i); });
+        lbDotsContainer.appendChild(dot);
+      });
+      const lbDots = lbDotsContainer.querySelectorAll('.lightbox-dot');
+
+      function updateLbDots() {
+        lbDots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+      }
+
+      function openImage(index) {
+        mode = 'image';
+        currentIndex = ((index % galleryImages.length) + galleryImages.length) % galleryImages.length;
+        lbImg.src = galleryImages[currentIndex];
+        lbImg.style.display = 'block';
+        lbVideo.style.display = 'none';
+        lbVideo.src = '';
+        lbPrev.style.display = 'flex';
+        lbNext.style.display = 'flex';
+        lbDotsContainer.style.display = 'flex';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        updateLbDots();
+      }
+
+      function openTrailer() {
+        mode = 'video';
+        lbImg.style.display = 'none';
+        lbVideo.src = 'https://www.youtube.com/embed/ls7iCCgHaqw?autoplay=1';
+        lbVideo.style.display = 'block';
+        lbPrev.style.display = 'none';
+        lbNext.style.display = 'none';
+        lbDotsContainer.style.display = 'none';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        lbVideo.src = '';
+        lbImg.src = '';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      lbPrev.addEventListener('click', e => { e.stopPropagation(); openImage(currentIndex - 1); });
+      lbNext.addEventListener('click', e => { e.stopPropagation(); openImage(currentIndex + 1); });
+
+      document.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (mode === 'image' && e.key === 'ArrowLeft') openImage(currentIndex - 1);
+        if (mode === 'image' && e.key === 'ArrowRight') openImage(currentIndex + 1);
+      });
+
+      // Gallery slide clicks — detect drag vs click
+      window.openGalleryImage = openImage;
+      window.openTrailerVideo = openTrailer;
+    })();
+
+    // ====== GALLERY: Infinite loop (desktop) + swipe (mobile) + lightbox ======
+    (function() {
+      const track = document.getElementById('galleryTrack');
+      if (!track) return;
+
+      const dots = document.querySelectorAll('.gallery-dot');
+      const originalSlides = Array.from(track.querySelectorAll('.gallery-slide'));
+      const slideCount = originalSlides.length;
+      const isMobile = () => window.innerWidth <= 1024;
+
+      // Store original indices
+      originalSlides.forEach((slide, i) => slide.dataset.index = i);
+
+      // Append clones (for desktop infinite loop)
+      originalSlides.forEach(slide => {
+        const c = slide.cloneNode(true);
+        c.classList.add('gallery-clone');
+        track.appendChild(c);
+      });
+      for (let i = originalSlides.length - 1; i >= 0; i--) {
+        const c = originalSlides[i].cloneNode(true);
+        c.classList.add('gallery-clone');
+        track.insertBefore(c, track.firstChild);
+      }
+
+      function getSlideWidth() {
+        const slide = track.querySelector('.gallery-slide:not(.gallery-clone)') || track.querySelector('.gallery-slide');
+        const gap = parseFloat(getComputedStyle(track).gap) || 16;
+        return slide.offsetWidth + gap;
+      }
+
+      function initScroll() {
+        if (!isMobile()) {
+          track.scrollLeft = getSlideWidth() * slideCount;
+        }
+      }
+
+      requestAnimationFrame(() => requestAnimationFrame(initScroll));
+
+      // Loop (desktop only)
+      let looping = false;
+      function checkLoop() {
+        if (isMobile() || looping) return;
+        const sw = getSlideWidth();
+        const total = sw * slideCount;
+        if (track.scrollLeft >= total * 2) {
+          looping = true;
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft -= total;
+          track.style.scrollBehavior = '';
+          looping = false;
+        }
+        if (track.scrollLeft < total * 0.1) {
+          looping = true;
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft += total;
+          track.style.scrollBehavior = '';
+          looping = false;
+        }
+      }
+
+      function updateDots() {
+        if (!dots.length) return;
+        if (isMobile()) {
+          // Mobile: simple snap-based index
+          const sw = track.querySelector('.gallery-slide').offsetWidth;
+          const idx = Math.round(track.scrollLeft / sw) % slideCount;
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        } else {
+          // Desktop: offset by prepended clones
+          const sw = getSlideWidth();
+          const realScroll = track.scrollLeft - sw * slideCount;
+          const total = sw * slideCount;
+          const normalized = ((realScroll % total) + total) % total;
+          const idx = Math.round(normalized / sw) % slideCount;
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+      }
+
+      track.addEventListener('scroll', () => { checkLoop(); updateDots(); });
+
+      // Drag with click detection (desktop only)
+      let isDown = false, startX, scrollLeft, velX = 0, lastX = 0, rafId, dragDistance = 0;
+
+      track.addEventListener('mousedown', e => {
+        if (isMobile()) return;
+        isDown = true;
+        dragDistance = 0;
+        track.style.cursor = 'grabbing';
+        startX = e.pageX;
+        scrollLeft = track.scrollLeft;
+        velX = 0;
+        cancelAnimationFrame(rafId);
+      });
+
+      const endDrag = () => {
+        if (!isDown) return;
+        isDown = false;
+        track.style.cursor = 'grab';
+        const momentum = () => {
+          if (Math.abs(velX) > 0.5) {
+            track.scrollLeft += velX;
+            velX *= 0.92;
+            rafId = requestAnimationFrame(momentum);
+          }
+        };
+        rafId = requestAnimationFrame(momentum);
+      };
+
+      track.addEventListener('mouseleave', endDrag);
+      track.addEventListener('mouseup', e => {
+        const wasDrag = dragDistance > 5;
+        endDrag();
+        // If click (not drag), open lightbox
+        if (!wasDrag) {
+          const slide = e.target.closest('.gallery-slide');
+          if (slide && slide.dataset.index !== undefined) {
+            window.openGalleryImage(parseInt(slide.dataset.index));
+          }
+        }
+      });
+      track.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX;
+        dragDistance += Math.abs(x - (lastX || startX));
+        velX = lastX - x;
+        lastX = x;
+        track.scrollLeft = scrollLeft - (x - startX);
+      });
+
+      // Touch
+      let touchStartX = 0, touchDrag = 0;
+      track.addEventListener('touchstart', e => {
+        touchStartX = e.touches[0].pageX;
+        scrollLeft = track.scrollLeft;
+        touchDrag = 0;
+      }, { passive: true });
+      track.addEventListener('touchmove', e => {
+        const x = e.touches[0].pageX;
+        touchDrag += Math.abs(x - touchStartX);
+        track.scrollLeft = scrollLeft - (x - touchStartX);
+      }, { passive: true });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          const sw = getSlideWidth();
+          track.scrollTo({ left: (sw * slideCount) + (sw * i), behavior: 'smooth' });
+        });
+      });
+    })();
+
+    // ====== GALLERY VIEW MORE (mobile) ======
+    var galleryExpanded = false;
+    function toggleGallery() {
+      var slides = document.querySelectorAll('#galleryTrack > .gallery-slide:not(.gallery-clone)');
+      var btn = document.getElementById('galleryViewMore');
+      galleryExpanded = !galleryExpanded;
+      slides.forEach(function(s) {
+        if (galleryExpanded) {
+          s.classList.add('gallery-revealed');
+        } else {
+          s.classList.remove('gallery-revealed');
+        }
+      });
+      if (btn) {
+        btn.textContent = galleryExpanded ? 'See Less ↑' : 'See More ↓';
+      }
+    }
+
+    // ====== CAROUSEL ARROWS ======
+    document.getElementById('galArrowLeft').addEventListener('click', function() {
+      const track = document.getElementById('galleryTrack');
+      const slide = track.querySelector('.gallery-slide');
+      const gap = parseFloat(getComputedStyle(track).gap) || 16;
+      track.scrollBy({ left: -(slide.offsetWidth + gap), behavior: 'smooth' });
+    });
+    document.getElementById('galArrowRight').addEventListener('click', function() {
+      const track = document.getElementById('galleryTrack');
+      const slide = track.querySelector('.gallery-slide');
+      const gap = parseFloat(getComputedStyle(track).gap) || 16;
+      track.scrollBy({ left: slide.offsetWidth + gap, behavior: 'smooth' });
+    });
+
+    // ====== TRAILER CLICK ======
+    document.querySelector('.about-video').addEventListener('click', function() {
+      window.openTrailerVideo();
+    });
+  </script>
+
+  <!-- ===== COMMUNITY CTA ===== -->
+  <section class="community-cta">
+    <div class="container">
+      <img src="assets/icons/Community_Badge.png" alt="" class="cta-icon reveal">
+      <p class="section-label">Connect</p>
+      <h2 class="section-title section-title--md reveal" style="margin-bottom: 14px;">Join the Community</h2>
+      <p class="community-cta-desc">Connect with fellow pilots, share loadout builds, get the latest dev updates and enter community events. Our community is where aces are made.</p>
+      <div class="community-cta-btns">
+        <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank" class="btn btn-discord">
+          <img src="assets/icons/Discord_New.png" alt="">
+          Join Discord
+        </a>
+        <a href="https://steamcommunity.com/app/3365170/" target="_blank" class="btn btn-steam">
+          <img src="assets/icons/Steam_Circled.png" alt="">
+          Steam Community
+        </a>
+      </div>
+      <div class="stats-row" style="justify-content: center;">
+        <div class="stat">
+          <div class="stat-value">388</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">93%</div>
+          <div class="stat-label">Positive</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2025</div>
+          <div class="stat-label">Release</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUPPORT CENTRE ===== -->
+  <section class="support-preview">
+    <div class="container">
+      <div class="support-preview-header reveal">
+        <div>
+          <p class="section-label">Need Help?</p>
+          <h2 class="section-title section-title--md">Support Centre</h2>
+        </div>
+        <a href="support.html" class="support-nav-btn">Support <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-left: 4px;"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a>
+      </div>
+      <div class="support-grid reveal-stagger">
+        <div class="support-card">
+          <img src="assets/icons/Console_Controller.png" alt="" class="support-card-icon">
+          <h3 class="support-card-title">Controller Support</h3>
+          <p class="support-card-text">High-speed combat that rewards skill and courage. Dive through obstacles, chain perfect attack runs, and strike from impossible angles. Go loud or surgical — the choice is yours.</p>
+          <a href="support.html" class="support-card-link">Read guide →</a>
+        </div>
+        <div class="support-card">
+          <img src="assets/icons/Engineer_Victory.png" alt="" class="support-card-icon">
+          <h3 class="support-card-title">Bug Reports</h3>
+          <p class="support-card-text">Your drone is your canvas. Mix weapons, discover deadly combinations, and tune your builds between missions. From swift interceptors to heavy gunships — craft the perfect killing machine.</p>
+          <a href="report.html" class="support-card-link">Report a bug →</a>
+        </div>
+        <div class="support-card">
+          <img src="assets/icons/Command_Conquer.png" alt="" class="support-card-icon">
+          <h3 class="support-card-title">Updates & Patch Notes</h3>
+          <p class="support-card-text">Uplinks fired, spoils re-rolling equipment. Expand your base, unlock new drones, and develop advanced weapons. With each piece of salvage recovered.</p>
+          <a href="https://steamcommunity.com/app/3365170/allnews/" target="_blank" class="support-card-link">View updates →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk FPV" style="height: 36px; width: auto;">
+        </div>
+        <div class="footer-socials">
+          <a href="https://store.steampowered.com/app/3365170/Firehawk_FPV_Drone_Fighter/" target="_blank"><img src="assets/icons/Steam_Circled.png" alt="Steam"></a>
+          <a href="https://discord.com/invite/qr2z3AGpvr" target="_blank"><img src="assets/icons/Discord_New.png" alt="Discord"></a>
+          <a href="#"><img src="assets/icons/Reddit.png" alt="Reddit"></a>
+          <a href="#"><img src="assets/icons/YouTube.png" alt="YouTube"></a>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div>
+          <h4 class="footer-col-title">Main</h4>
+          <ul class="footer-col-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">Trailer</a></li>
+            <li><a href="index.html#pillars">Features</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-col-links">
+            <li><a href="support.html">FAQ</a></li>
+            <li><a href="report.html">Report a Bug</a></li>
+            <li><a href="controller-support.html">Controller Support</a></li>
+            <li><a href="https://steamcommunity.com/app/3365170/" target="_blank">Steam Community</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2025 TruePlayers. All rights reserved.</span>
+        <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          Back to top <span class="arrow"><img src="assets/icons/Up_Arrow.png" alt="&uarr;"></span>
+        </button>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Page transitions — fade out only when navigating to a different page
+    document.addEventListener("click", function(e) {
+      var link = e.target.closest("a");
+      if (!link) return;
+      var href = link.getAttribute("href");
+      if (!href) return;
+      // Skip external links and new-tab links
+      if (href.startsWith("http") || link.target === "_blank") return;
+      // Skip pure anchor links (same-page scroll)
+      if (href.startsWith("#")) return;
+      // Skip links to the current page (e.g. index.html#gallery on index.html)
+      var currentPage = window.location.pathname.split("/").pop() || "index.html";
+      var targetPage = href.split("#")[0];
+      if (targetPage === currentPage || targetPage === "") return;
+      // This is a page change — fade out then navigate
+      e.preventDefault();
+      document.body.classList.add("page-exit");
+      setTimeout(function() { window.location.href = href; }, 200);
+    });
+  </script>
+
+  <script>
+    // Scroll reveal animations
+    (function() {
+      var reveals = document.querySelectorAll('.reveal, .reveal-stagger, .reveal-left, .reveal-right, .reveal-scale');
+      if (!reveals.length) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
