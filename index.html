@@ -40,8 +40,48 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url('assets/images/Firehawk_Hero_Background.png') center center / cover no-repeat;
+      overflow: hidden;
+      background: var(--bg);
       z-index: 0;
+    }
+
+    /* Blurred copy of the art fills the space around the zoomed-out image */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: -60px;
+      background: url('assets/images/Firehawk_Hero_Capsule.jpg') center center / cover no-repeat;
+      filter: blur(40px) brightness(0.8);
+    }
+
+    /* Main art, drawn smaller than full-bleed ("zoomed out"). Only its outer
+       edges are softened (rectangular fade, not an oval spotlight) so it blends
+       into the blurred copy. --hero-zoom: 1 = full-bleed; --hero-fade = edge
+       fade width (bigger = softer/more vignette). */
+    .hero-art {
+      --hero-zoom: 0.9;
+      --hero-fade: 6%;
+      position: absolute;
+      inset: 0;
+      background: url('assets/images/Firehawk_Hero_Capsule.jpg') center center / cover no-repeat;
+      transform: scale(var(--hero-zoom));
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent),
+        linear-gradient(to bottom, transparent, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent),
+        linear-gradient(to bottom, transparent, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent);
+      mask-composite: intersect;
+    }
+
+    /* Portrait / phone: the hero is already cropped narrow, so stay full-bleed */
+    @media (max-aspect-ratio: 1/1) {
+      .hero-art {
+        --hero-zoom: 1;
+        -webkit-mask-image: none;
+                mask-image: none;
+      }
     }
 
     .hero-bg::after {
@@ -960,7 +1000,7 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-    <div class="hero-bg"></div>
+    <div class="hero-bg"><div class="hero-art"></div></div>
     <div class="hero-content">
       <img src="assets/images/Firehawk_Logo_Hero.png" alt="Firehawk — FPV Drone Fighter" class="hero-logo">
       <p class="hero-tagline">Weave through gunfire. Master aerial combat. Rain destruction from above.<br>The skies are yours to conquer.</p>
